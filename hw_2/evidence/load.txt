@@ -1,0 +1,44 @@
+SELECT id, price, xmin FROM ods.products ORDER BY id;
+SELECT count(*), count(distinct id) FROM ods.products;
+
+airflow dags test products_etl 2026-12-13 --conf '{"batch": "batch1"}'
+2026-12-16T15:34:45.488094Z [info     ] [DAG TEST] end task task_id=get_products map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1563
+2026-12-16T15:34:45.562726Z [info     ] [DAG TEST] end task task_id=load_stg map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1563
+Обновлено 0
+Добавлено 3
+Удалено 0
+2026-12-16T15:34:45.622003Z [info     ] [DAG TEST] end task task_id=load_ods map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1563
+2026-12-16T15:34:45.623370Z [info     ] DagRun Finished: dag_id=products_etl, logical_date=2026-12-13 00:00:00+00:00, run_id=manual__2026-12-16T15:34:42.188172+00:00, run_start_date=2026-12-13 00:00:00+00:00, run_end_date=2026-12-16 15:34:45.623096+00:00, run_duration=315285.623096, state=success, run_type=manual, data_interval_start=2026-12-13 00:00:00+00:00, data_interval_end=2026-12-13 00:00:00+00:00, [airflow.models.dagrun.DagRun] loc=dagrun.py:1315
+id | price | xmin
+1 | 9.99 | 731
+3 | 14.99 | 731
+4 | 12.99 | 731
+STG = 3, ODS = 3, distinct id = 3
+
+airflow dags test products_etl 2026-12-14 --conf '{"batch": "batch2"}'
+2026-12-16T15:34:52.958786Z [info     ] [DAG TEST] end task task_id=get_products map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1563
+2026-12-16T15:34:53.034322Z [info     ] [DAG TEST] end task task_id=load_stg map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1563
+Обновлено 1
+Добавлено 1
+Удалено 1
+2026-12-16T15:34:53.090695Z [info     ] [DAG TEST] end task task_id=load_ods map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1563
+2026-12-16T15:34:53.092162Z [info     ] DagRun Finished: dag_id=products_etl, logical_date=2026-12-14 00:00:00+00:00, run_id=manual__2026-12-16T15:34:49.667385+00:00, run_start_date=2026-12-14 00:00:00+00:00, run_end_date=2026-12-16 15:34:53.091888+00:00, run_duration=228893.091888, state=success, run_type=manual, data_interval_start=2026-12-14 00:00:00+00:00, data_interval_end=2026-12-14 00:00:00+00:00, [airflow.models.dagrun.DagRun] loc=dagrun.py:1315
+id | price | xmin
+1 | 11.99 | 734
+2 | 19.99 | 734
+3 | 14.99 | 731
+STG = 3, ODS = 3, distinct id = 3
+
+airflow dags test products_etl 2026-12-15 --conf '{"batch": "batch2"}'
+2026-12-16T15:35:00.385000Z [info     ] [DAG TEST] end task task_id=get_products map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1563
+2026-12-16T15:35:00.460128Z [info     ] [DAG TEST] end task task_id=load_stg map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1563
+Обновлено 0
+Добавлено 0
+Удалено 0
+2026-12-16T15:35:00.518542Z [info     ] [DAG TEST] end task task_id=load_ods map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1563
+2026-12-16T15:35:00.520022Z [info     ] DagRun Finished: dag_id=products_etl, logical_date=2026-12-15 00:00:00+00:00, run_id=manual__2026-12-16T15:34:57.147154+00:00, run_start_date=2026-12-15 00:00:00+00:00, run_end_date=2026-12-16 15:35:00.519618+00:00, run_duration=142500.519618, state=success, run_type=manual, data_interval_start=2026-12-15 00:00:00+00:00, data_interval_end=2026-12-15 00:00:00+00:00, [airflow.models.dagrun.DagRun] loc=dagrun.py:1315
+id | price | xmin
+1 | 11.99 | 734
+2 | 19.99 | 734
+3 | 14.99 | 731
+STG = 3, ODS = 3, distinct id = 3

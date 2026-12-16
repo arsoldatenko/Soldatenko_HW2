@@ -1,0 +1,25 @@
+airflow dags test products_etl 2026-12-13 --conf '{"batch": "batch2"}'
+batch2.json, row 2: {"id": 2, "title": "Eyeshadow Palette with Mirror", "category": "beauty", "price": 19.99, "stock": 34}
+run_id = manual__2026-12-16T16:03:17.801081+00:00
+Проверены id и цены, товаров 3
+get_products = success  load_stg = success  load_ods = success
+DAG state = success
+STG = 3  ODS = 3  distinct id = 3
+
+airflow dags test products_etl 2026-12-14 --conf '{"batch": "batch2"}'
+batch2.json, row 2: {"title": "Eyeshadow Palette with Mirror", "category": "beauty", "price": 19.99, "stock": 34}
+run_id = manual__2026-12-16T16:03:25.519388+00:00
+ValueError: строка 2, нет id
+get_products = success  load_stg = failed  load_ods = upstream_failed
+DAG state = failed
+STG = 3  ODS = 3  distinct id = 3
+STG and ODS unchanged = True
+
+airflow dags test products_etl 2026-12-15 --conf '{"batch": "batch2"}'
+batch2.json, row 2: {"id": 2, "title": "Eyeshadow Palette with Mirror", "category": "beauty", "price": -1, "stock": 34}
+run_id = manual__2026-12-16T16:03:33.047294+00:00
+ValueError: строка 2, нет цены или цена отрицательная
+get_products = success  load_stg = failed  load_ods = upstream_failed
+DAG state = failed
+STG = 3  ODS = 3  distinct id = 3
+STG and ODS unchanged = True
